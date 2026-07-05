@@ -1,0 +1,6 @@
+{
+  "name": "InterviewTrack",
+  "description": "An advanced Data Structures & Algorithms tracker with 150 curated questions, an in-browser code editor, and user progress dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

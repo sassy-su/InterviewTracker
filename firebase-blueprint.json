@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile settings and metadata",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The unique Firebase Auth UID"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "The user's display name"
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address"
+        },
+        "photoURL": {
+          "type": "string",
+          "description": "The user's avatar URL"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the user account was created"
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "description": "The user's preferred programming language"
+        }
+      },
+      "required": ["userId", "email", "createdAt"]
+    },
+    "Progress": {
+      "title": "Progress",
+      "description": "A user's progress on a specific DSA question",
+      "type": "object",
+      "properties": {
+        "questionId": {
+          "type": "string",
+          "description": "The unique ID of the question"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["solved", "attempted"],
+          "description": "The solved status of the question"
+        },
+        "solvedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the question was marked as solved or attempted"
+        },
+        "code": {
+          "type": "string",
+          "description": "The last code written/submitted by the user"
+        },
+        "language": {
+          "type": "string",
+          "description": "The programming language of the submission"
+        }
+      },
+      "required": ["questionId", "status", "solvedAt", "code", "language"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profile collection"
+    },
+    "/users/{userId}/progress/{questionId}": {
+      "schema": "Progress",
+      "description": "Subcollection tracking solved status for each question"
+    }
+  }
+}
